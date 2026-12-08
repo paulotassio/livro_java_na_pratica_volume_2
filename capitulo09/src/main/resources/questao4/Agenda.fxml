@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="questao4.AgendaController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    <left>
+        <VBox spacing="8" prefWidth="190">
+            <TextField fx:id="pesquisa" promptText="Pesquisar..."/>
+            <ListView fx:id="lista" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="total"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12">
+            <BorderPane.margin>
+                <Insets left="15"/>
+            </BorderPane.margin>
+            <GridPane hgap="10" vgap="10">
+                <Label text="Nome:" GridPane.rowIndex="0"/>
+                <TextField fx:id="nome" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Telefone:" GridPane.rowIndex="1"/>
+                <TextField fx:id="telefone" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="E-mail:" GridPane.rowIndex="2"/>
+                <TextField fx:id="email" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+            <HBox spacing="8">
+                <Button fx:id="novo" text="Novo" onAction="#novo"/>
+                <Button fx:id="salvar" text="Salvar" onAction="#salvar"/>
+                <Button fx:id="excluir" text="Excluir" onAction="#excluir"/>
+            </HBox>
+            <Label fx:id="mensagem" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

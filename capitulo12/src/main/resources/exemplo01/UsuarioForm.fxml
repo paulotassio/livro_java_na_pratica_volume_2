@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="exemplo01.UsuarioFormController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    <fx:define>
+        <ToggleGroup fx:id="grupoSexo"/>
+        <ToggleGroup fx:id="grupoEstadoCivil"/>
+    </fx:define>
+    <GridPane hgap="10" vgap="10">
+        <Label text="Nome:" GridPane.rowIndex="0"/>
+        <TextField fx:id="nome" prefColumnCount="22" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Login:" GridPane.rowIndex="1"/>
+        <TextField fx:id="login" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Senha:" GridPane.rowIndex="2"/>
+        <PasswordField fx:id="senha" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Sexo:" GridPane.rowIndex="3"/>
+        <HBox spacing="15" GridPane.rowIndex="3" GridPane.columnIndex="1">
+            <RadioButton fx:id="feminino" text="Feminino" toggleGroup="$grupoSexo"/>
+            <RadioButton fx:id="masculino" text="Masculino" toggleGroup="$grupoSexo"/>
+        </HBox>
+        <Label text="Estado civil:" GridPane.rowIndex="4"/>
+        <HBox spacing="15" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <RadioButton fx:id="solteiro" text="Solteiro(a)" toggleGroup="$grupoEstadoCivil"/>
+            <RadioButton fx:id="casado" text="Casado(a)" toggleGroup="$grupoEstadoCivil"/>
+            <RadioButton fx:id="divorciado" text="Divorciado(a)" toggleGroup="$grupoEstadoCivil"/>
+            <RadioButton fx:id="viuvo" text="Viúvo(a)" toggleGroup="$grupoEstadoCivil"/>
+        </HBox>
+        <Label text="Cidade:" GridPane.rowIndex="5"/>
+        <ComboBox fx:id="cidade" promptText="Escolha a cidade" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label fx:id="aviso" style="-fx-text-fill: firebrick;" wrapText="true"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" cancelButton="true" onAction="#cancelar"/>
+        <Button fx:id="salvar" text="Salvar" defaultButton="true" onAction="#salvar"/>
+    </HBox>
+</VBox>
