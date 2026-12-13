@@ -1,17 +1,13 @@
 /*
  * Java na prática — Volume 2
- * Capítulo 7 — Primeiros passos com JavaFX
- * Seção 7.7 — Outros tipos de evento
+ * Capítulo 7 — Primeira janela com o editor visual
+ * Seção 7.8 — O código gerado
  * Trecho citado no texto do livro: não é um programa completo.
  */
-lista.setOnMouseClicked(e -> {
-    if (e.getClickCount() == 2) {
-        abrir(lista.getSelectionModel().getSelectedItem());
-    }
-});
+public class Saudacao extends javax.swing.JFrame {
 
-cena.setOnKeyPressed(e -> {
-    if (e.getCode() == KeyCode.ESCAPE) {
-        palco.close();
+    public Saudacao() {
+        initComponents();
     }
-});
+    ...
+}
